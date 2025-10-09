@@ -3,195 +3,249 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Portfolio • Your Name</title>
-    <meta name="description" content="Personal portfolio website built with Bootstrap 5" />
-
-    <!-- Bootstrap 5 CSS -->
+    <title>Rutul Trivedi• Portfolio</title>
+    <meta name="description" content="Rutul Trivedi – Senior Software Developer (.NET, Azure, REST APIs)">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Bootstrap Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
 
     <style>
         :root {
-            --accent: #6f42c1;
-            --bg-soft: #f8f9fa;
+            /* Warm, muted palette (no bright blues) */
+            --bg: #F4F1EA;
+            --surface: #FCFAF7;
+            --text: #1F2329;
+            --muted: #5A616A;
+            --accent: #8F6A3A;
+            --accent-strong: #73552F;
+            --ring: #D9D0C0;
+            --pill: #EEE6D8;
+            /* Map to Bootstrap */
+            --bs-primary: var(--accent);
+            --bs-primary-rgb: 143,106,58;
+            --bs-link-color: var(--accent-strong);
+            --bs-link-hover-color: #5f4426;
+            --bs-focus-ring-color: rgba(143,106,58,.25);
+            /* Compact scale */
+            --space-hero: 44px;
+            --space-section: 38px;
+            --radius: .9rem;
         }
 
-        /* Smooth scrolling */
         html {
-            scroll-behavior: smooth;
+            scroll-behavior: smooth
         }
 
-        /* Hero styling */
+        body {
+            background: var(--bg);
+            color: var(--text)
+        }
+
+        /* Navbar */
+        .navbar {
+            background: rgba(252,250,247,.85) !important;
+            backdrop-filter: saturate(110%) blur(8px)
+        }
+
+            .navbar .nav-link {
+                color: var(--muted);
+                padding-block: .55rem
+            }
+
+                .navbar .nav-link:hover {
+                    color: var(--accent-strong)
+                }
+
+        /* HERO (concept layout, warm gradient) */
         .hero {
-            min-height: 90vh;
-            display: grid;
-            place-items: center;
-            background: radial-gradient(1200px 600px at 80% -10%, rgba(111,66,193,.12), transparent), radial-gradient(1000px 500px at -10% 110%, rgba(13,110,253,.10), transparent);
+            padding: var(--space-hero) 0;
+            background: radial-gradient(900px 400px at 10% -10%, #efe7da 0%, rgba(239,231,218,0) 70%), radial-gradient(800px 380px at 110% -20%, #efe7da 0%, rgba(239,231,218,0) 65%), linear-gradient(180deg,#F2EEE6,#F7F4ED);
         }
 
         .avatar {
-            width: 120px;
-            height: 120px;
-            object-fit: cover;
+            width: 108px;
+            height: 108px;
             border-radius: 50%;
-            border: 4px solid var(--bs-body-bg);
-            box-shadow: 0 10px 30px rgba(0,0,0,.1);
+            object-fit: cover;
+            border: 3px solid var(--surface);
+            box-shadow: 0 6px 18px rgba(0,0,0,.06)
         }
 
-        /* Section spacing */
-        section {
-            padding: 72px 0;
+        .chip {
+            background: var(--pill);
+            border: 1px solid var(--ring);
+            color: var(--accent-strong)
+        }
+
+        .hero-title {
+            font-size: 2.45rem;
+            line-height: 1.1;
+            margin: 0 0 .4rem
+        }
+
+        .hero-panel {
+            background: var(--surface);
+            border: 1px solid var(--ring);
+            border-radius: var(--radius);
+            box-shadow: 0 12px 28px rgba(31,35,41,.06)
+        }
+
+        .hero .lead {
+            color: var(--muted);
+            margin-bottom: 1rem
+        }
+
+        .meta {
+            color: var(--muted);
+            font-size: .95rem
+        }
+
+        /* Cards/sections */
+        .section {
+            padding: var(--space-section) 0
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--ring);
+            border-radius: var(--radius)
         }
 
         .section-title {
             position: relative;
-            margin-bottom: 32px;
+            margin-bottom: .6rem
         }
 
             .section-title::after {
                 content: "";
                 position: absolute;
                 left: 0;
-                bottom: -8px;
-                width: 64px;
-                height: 3px;
-                background: var(--accent);
+                bottom: -6px;
+                width: 42px;
+                height: 2px;
+                background: var(--accent-strong)
             }
 
-        /* Project card hover */
-        .project-card {
-            transition: transform .2s ease, box-shadow .2s ease;
+        /* Pills */
+        .pill {
+            background: var(--pill);
+            border: 1px solid var(--ring);
+            color: var(--text);
+            border-radius: 999px;
+            padding: .28rem .6rem;
+            font-size: .92rem;
+            display: inline-block;
+            margin: .2rem .3rem
         }
 
-            .project-card:hover {
-                transform: translateY(-4px);
-                box-shadow: 0 1rem 2rem rgba(0,0,0,.12);
-            }
-
-        /* Timeline */
+        /* Experience timeline (compact) */
         .timeline {
-            border-left: 2px solid var(--bs-border-color);
-            margin-left: .75rem;
+            border-left: 2px solid var(--ring);
+            margin-left: .25rem
         }
 
             .timeline .t-item {
                 position: relative;
-                margin-left: 1rem;
-                padding-left: 1rem;
+                margin-left: .75rem;
+                padding-left: .75rem
             }
 
                 .timeline .t-item::before {
                     content: "";
                     position: absolute;
-                    left: -1.13rem;
-                    top: .35rem;
-                    width: .75rem;
-                    height: .75rem;
-                    background: var(--accent);
+                    left: -1rem;
+                    top: .3rem;
+                    width: .6rem;
+                    height: .6rem;
+                    background: var(--accent-strong);
                     border-radius: 50%;
-                    box-shadow: 0 0 0 3px var(--bs-body-bg);
+                    box-shadow: 0 0 0 3px var(--surface)
                 }
 
-        /* Skills */
-        .skill-badge {
-            background: rgba(111,66,193,.1);
-            color: var(--accent);
-            border: 1px solid rgba(111,66,193,.25);
+        .btn-primary {
+            background: var(--accent-strong);
+            border-color: var(--accent-strong)
         }
 
-        /* Back to top */
-        #backToTop {
-            position: fixed;
-            right: 16px;
-            bottom: 16px;
-            display: none;
-            z-index: 999;
+            .btn-primary:hover {
+                background: var(--accent);
+                border-color: var(--accent)
+            }
+
+        .text-primary {
+            color: var(--accent-strong) !important
         }
 
-        /* Dark mode tweaks */
-        .dark .navbar, .dark .offcanvas {
-            background-color: #121212 !important;
-        }
-
-        .dark .hero {
-            background: radial-gradient(1200px 600px at 80% -10%, rgba(111,66,193,.2), transparent), radial-gradient(1000px 500px at -10% 110%, rgba(13,110,253,.15), transparent);
-        }
-
-        .dark .card {
-            background-color: #181818;
-        }
-
-        .dark .skill-badge {
-            background: rgba(111,66,193,.25);
-        }
-
-        .dark .section-title::after {
-            background: #c29ffa;
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation: none !important;
+                transition: none !important
+            }
         }
     </style>
 </head>
-<body class="bg-body-tertiary">
+<body>
+
     <!-- NAVBAR -->
-    <nav class="navbar navbar-expand-lg sticky-top bg-body border-bottom">
+    <nav class="navbar navbar-expand-lg sticky-top border-bottom">
         <div class="container">
-            <a class="navbar-brand fw-bold" href="#">YourName<span class="text-primary">()</span></a>
+            <a class="navbar-brand fw-semibold" href="#home">RutulTrivedi<span class="text-primary"> (Senior Software Developer)</span></a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="nav">
-                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                <ul class="navbar-nav ms-auto">
                     <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
                     <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
                     <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                    
                 </ul>
-                <div class="d-flex gap-2 ms-lg-3">
-                    <a href="#" class="btn btn-outline-primary btn-sm"><i class="bi bi-download me-1"></i>Resume</a>
-                    <button id="themeToggle" class="btn btn-outline-secondary btn-sm" aria-label="Toggle theme"><i class="bi bi-moon"></i></button>
+                <div class="ms-lg-3 d-flex gap-2">
+                    <a class="btn btn-outline-secondary btn-sm" href="D:\Projects\Portfolio\CV.pdf"><i class="bi bi-download me-1"></i>Resume</a>
                 </div>
             </div>
         </div>
     </nav>
 
-    <!-- HERO -->
-    <header class="hero">
-        <div class="container py-5">
-            <div class="row align-items-center justify-content-center g-4">
-                <div class="col-md-5 text-center text-md-start">
-                    <div class="d-flex align-items-center gap-3 mb-3 justify-content-center justify-content-md-start">
-                        <img class="avatar" src="https://picsum.photos/200" alt="Avatar" />
-                        <div>
-                            <span class="badge rounded-pill text-bg-primary">Open to work</span>
-                            <span class="badge rounded-pill text-bg-light border">Remote/Hybrid</span>
-                        </div>
+    <!-- HERO (left: intro, right: what-I-do card) -->
+    <header id="home" class="hero">
+        <div class="container">
+            <div class="row g-4 align-items-center">
+                <!-- Left -->
+                <div class="col-lg-6">
+                    <div class="d-flex align-items-center gap-3 mb-2 flex-wrap">
+                        <!-- ONLY IMAGE -->
+                        <img src="profile.jpeg" alt="Rutul Trivedi" class="avatar">
+                        <span class="badge rounded-pill chip">Open to work</span>
+                        <span class="badge rounded-pill chip">Remote/Hybrid</span>
                     </div>
-                    <h1 class="display-5 fw-bold">Hi, I’m <span class="text-primary">Your Name</span> 👋</h1>
-                    <p class="lead text-secondary">Software Engineer specializing in modern web apps, APIs, and cloud-native systems. I turn ideas into reliable, accessible products.</p>
-                    <div class="d-flex gap-2 flex-wrap">
-                        <a href="#projects" class="btn btn-primary"><i class="bi bi-rocket-takeoff me-1"></i>View Projects</a>
-                        <a href="#contact" class="btn btn-outline-secondary"><i class="bi bi-envelope me-1"></i>Contact Me</a>
-                    </div>
-                    <div class="mt-3 text-muted small">
-                        <i class="bi bi-geo-alt"></i> Toronto, Canada · <i class="bi bi-clock"></i> GMT-4
+
+                    <h1 class="hero-title">Hi, I’m <span class="text-primary">Rutul Trivedi</span> <span aria-hidden="true">👋</span></h1>
+                    <p class="lead">Software Engineer specializing in modern web apps, APIs, and cloud systems. I turn ideas into reliable, accessible products.</p>
+
+                    <div class="meta d-flex align-items-center gap-2">
+                        <i class="bi bi-geo-alt"></i> Ontario, Canada • <i class="bi bi-clock"></i> GMT-4
                     </div>
                 </div>
-                <div class="col-md-6">
-                    <div class="card shadow-sm">
-                        <div class="card-body p-4">
-                            <h5 class="card-title">What I Do</h5>
-                            <p class="mb-1"><i class="bi bi-check2-circle text-success"></i> Build responsive web apps with performance & accessibility in mind</p>
-                            <p class="mb-1"><i class="bi bi-check2-circle text-success"></i> Design and document RESTful APIs & integrations</p>
-                            <p class="mb-3"><i class="bi bi-check2-circle text-success"></i> Automate CI/CD, testing, and release workflows</p>
-                            <div class="d-flex gap-2 flex-wrap">
-                                <span class="badge text-bg-light border">HTML</span>
-                                <span class="badge text-bg-light border">CSS</span>
-                                <span class="badge text-bg-light border">JavaScript</span>
-                                <span class="badge text-bg-light border">Bootstrap</span>
-                                <span class="badge text-bg-light border">.NET</span>
-                                <span class="badge text-bg-light border">Azure</span>
-                            </div>
+
+                <!-- Right -->
+                <div class="col-lg-6">
+                    <div class="hero-panel p-3 p-md-4">
+                        <h5 class="mb-3">What I Do</h5>
+                        <ul class="list-unstyled mb-3">
+                            <li class="mb-1"><i class="bi bi-check2-circle text-primary me-2"></i>Deliver features end-to-end (requirements → design → code → tests → release).</li>
+                            <li class="mb-1"><i class="bi bi-check2-circle text-primary me-2"></i>Write clean, maintainable code (SOLID, reviews, readable docs/ADRs).</li>
+                            <li class="mb-1"><i class="bi bi-check2-circle text-primary me-2"></i>Design secure, reliable REST APIs (OAuth/JWT, versioning, observability).</li>
+                            <li class="mb-1"><i class="bi bi-check2-circle text-primary me-2"></i>Improve quality & speed with tests + CI/CD (unit/integration, pipelines, safe rollouts).</li>
+                            <li class="mb-1"><i class="bi bi-check2-circle text-primary me-2"></i>Communicate clearly estimates, risks, RCAs and mentor/collaborate effectively.</li>
+                        </ul>
+                        
+                        <div>
+                            <span class="pill">C# / .NET</span>
+                            <span class="pill">ASP.NET Core</span>
+                            <span class="pill">REST APIs</span>
+                            <span class="pill">Azure</span>
+                            <span class="pill">SQL Server</span>
+                            <span class="pill">OAuth / JWT</span>
                         </div>
                     </div>
                 </div>
@@ -200,52 +254,36 @@
     </header>
 
     <!-- ABOUT -->
-    <section id="about">
+    <section id="about" class="section">
         <div class="container">
-            <h2 class="section-title">About</h2>
-            <div class="row g-4 align-items-center">
-                <div class="col-lg-6">
-                    <p class="lead">I’m a product‑minded engineer with a knack for crafting clean, maintainable code and delightful UX. I enjoy collaborating across design, product, and QA to ship high‑impact features.</p>
-                    <ul class="list-unstyled small text-secondary">
-                        <li class="mb-2"><i class="bi bi-caret-right-fill text-primary"></i> 5+ years building web apps and REST APIs</li>
-                        <li class="mb-2"><i class="bi bi-caret-right-fill text-primary"></i> Strong focus on DX, testing, and documentation</li>
-                        <li class="mb-2"><i class="bi bi-caret-right-fill text-primary"></i> Comfortable across frontend, backend, and cloud</li>
-                    </ul>
+            <h2 class="section-title h4">About</h2>
+            <div class="row g-3">
+                <div class="col-lg-7">
+                    <div class="card p-3">
+                        <p class="mb-2">
+                            I’m a hard working, passionate Software Developer with 5+ years building web, mobile, and cloud systems.
+                            I completed a <strong>Master’s in Computational Science</strong> at <strong>Laurentian University</strong>,
+                            and I love turning ideas into calm, reliable products.
+                        </p>
+                        <p class="mb-2">
+                            Beyond platform work in <strong>.NET</strong>, I’ve created multiple <strong>AI/ML</strong> projects
+                            including the face detection & people counting service featured below focused on real-time capture,
+                            practical inference, and clean APIs that are easy to integrate.
+                        </p>
+                        <p class="mb-0">
+                            I’m always learning new technologies and adapt quickly in new environments. I enjoy sharing knowledge
+                            (docs, code reviews, mentoring) and I like taking on challenges in both life and work where I can
+                            deliver measurable impact.
+                        </p>
+                      
+                    </div>
                 </div>
-                <div class="col-lg-6">
-                    <div class="row g-3">
-                        <div class="col-6">
-                            <div class="card text-center">
-                                <div class="card-body">
-                                    <div class="display-6 fw-bold">15+</div>
-                                    <div class="text-muted">Projects</div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-6">
-                            <div class="card text-center">
-                                <div class="card-body">
-                                    <div class="display-6 fw-bold">8</div>
-                                    <div class="text-muted">Certs</div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-6">
-                            <div class="card text-center">
-                                <div class="card-body">
-                                    <div class="display-6 fw-bold">~99%</div>
-                                    <div class="text-muted">Uptime</div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-6">
-                            <div class="card text-center">
-                                <div class="card-body">
-                                    <div class="display-6 fw-bold">10x</div>
-                                    <div class="text-muted">Faster builds</div>
-                                </div>
-                            </div>
-                        </div>
+                <div class="col-lg-5">
+                    <div class="row g-2">
+                        <div class="col-6"><div class="card p-2 d-flex align-items-center gap-2"><div class="badge chip rounded-circle d-grid place-items-center p-2"><i class="bi bi-diagram-3"></i></div><div><div class="h6 mb-0">100+</div><small class="text-secondary">REST APIs</small></div></div></div>
+                        <div class="col-6"><div class="card p-2 d-flex align-items-center gap-2"><div class="badge chip rounded-circle d-grid place-items-center p-2"><i class="bi bi-cloud-check"></i></div><div><div class="h6 mb-0">99.9%</div><small class="text-secondary">Uptime</small></div></div></div>
+                        <div class="col-6"><div class="card p-2 d-flex align-items-center gap-2"><div class="badge chip rounded-circle d-grid place-items-center p-2"><i class="bi bi-rocket"></i></div><div><div class="h6 mb-0">30%</div><small class="text-secondary">Faster delivery</small></div></div></div>
+                        <div class="col-6"><div class="card p-2 d-flex align-items-center gap-2"><div class="badge chip rounded-circle d-grid place-items-center p-2"><i class="bi bi-phone"></i></div><div><div class="h6 mb-0">3+</div><small class="text-secondary">Platforms</small></div></div></div>
                     </div>
                 </div>
             </div>
@@ -253,376 +291,217 @@
     </section>
 
     <!-- SKILLS -->
-    <section id="skills" class="bg-body">
+    <section id="skills" class="section">
         <div class="container">
-            <h2 class="section-title">Skills</h2>
-            <div class="row g-2">
-                <div class="col-6 col-md-4 col-lg-3"><span class="badge rounded-pill skill-badge px-3 py-2 w-100">HTML5</span></div>
-                <div class="col-6 col-md-4 col-lg-3"><span class="badge rounded-pill skill-badge px-3 py-2 w-100">CSS3</span></div>
-                <div class="col-6 col-md-4 col-lg-3"><span class="badge rounded-pill skill-badge px-3 py-2 w-100">JavaScript</span></div>
-                <div class="col-6 col-md-4 col-lg-3"><span class="badge rounded-pill skill-badge px-3 py-2 w-100">Bootstrap 5</span></div>
-                <div class="col-6 col-md-4 col-lg-3"><span class="badge rounded-pill skill-badge px-3 py-2 w-100">.NET / C#</span></div>
-                <div class="col-6 col-md-4 col-lg-3"><span class="badge rounded-pill skill-badge px-3 py-2 w-100">REST APIs</span></div>
-                <div class="col-6 col-md-4 col-lg-3"><span class="badge rounded-pill skill-badge px-3 py-2 w-100">Azure</span></div>
-                <div class="col-6 col-md-4 col-lg-3"><span class="badge rounded-pill skill-badge px-3 py-2 w-100">SQL</span></div>
-                <div class="col-6 col-md-4 col-lg-3"><span class="badge rounded-pill skill-badge px-3 py-2 w-100">Git / CI-CD</span></div>
-                <div class="col-6 col-md-4 col-lg-3"><span class="badge rounded-pill skill-badge px-3 py-2 w-100">Testing</span></div>
-                <div class="col-6 col-md-4 col-lg-3"><span class="badge rounded-pill skill-badge px-3 py-2 w-100">Jest / xUnit</span></div>
-                <div class="col-6 col-md-4 col-lg-3"><span class="badge rounded-pill skill-badge px-3 py-2 w-100">Docker</span></div>
+            <h2 class="section-title h4">Skills</h2>
+            <div class="row g-3">
+                <div class="col-lg-6">
+                    <div class="card p-3">
+                        <h6 class="text-secondary mb-2">Languages & Frameworks</h6>
+                        <div>
+                            <span class="pill">C# / .NET</span><span class="pill">ASP.NET Core / MVC</span>
+                            <span class="pill">Entity Framework</span><span class="pill">LINQ</span>
+                            <span class="pill">JavaScript / jQuery</span><span class="pill">HTML5 / CSS3 / Bootstrap</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="card p-3">
+                        <h6 class="text-secondary mb-2">Cloud & DevOps</h6>
+                        <div>
+                            <span class="pill">Azure App Services</span><span class="pill">Azure DevOps / CI-CD</span>
+                            <span class="pill">Swagger / Postman / Git</span><span class="pill">OAuth2 / JWT / SSO</span>
+                            <span class="pill">SQL Server / MySQL / MongoDB</span><span class="pill">WebRTC / FFmpeg</span>
+                            <span class="pill">Xamarin / Cordova</span>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- PROJECTS -->
-    <section id="projects">
+    <!-- PROJECTS (no images) -->
+    <section id="projects" class="section">
         <div class="container">
-            <div class="d-flex align-items-center justify-content-between">
-                <h2 class="section-title mb-0">Projects</h2>
-                <a class="btn btn-outline-primary btn-sm" href="#">See All <i class="bi bi-box-arrow-up-right"></i></a>
-            </div>
-            <div class="row g-4 mt-1">
-                <!-- Project 1 -->
+            <h2 class="section-title h4">Projects</h2>
+            <div class="row g-3">
                 <div class="col-md-6 col-lg-4">
-                    <div class="card project-card h-100">
-                        <img src="https://picsum.photos/seed/p1/600/400" class="card-img-top" alt="Project 1" />
-                        <div class="card-body d-flex flex-column">
-                            <h5 class="card-title">Analytics Dashboard</h5>
-                            <p class="card-text flex-grow-1">Responsive dashboard with charts, role-based auth, and server-side pagination.</p>
-                            <div class="d-flex gap-2 flex-wrap small mb-2">
-                                <span class="badge text-bg-light border">Bootstrap</span>
-                                <span class="badge text-bg-light border">JavaScript</span>
-                                <span class="badge text-bg-light border">.NET</span>
-                            </div>
-                            <div class="d-flex gap-2">
-                                <a href="#" class="btn btn-primary btn-sm">Live</a>
-                                <button class="btn btn-outline-secondary btn-sm" data-bs-toggle="modal" data-bs-target="#project1Modal">Details</button>
-                            </div>
+                    <div class="card p-3 h-100">
+                        <div class="text-secondary small mb-1"><i class="bi bi-cpu me-1"></i>IoT / Energy</div>
+                        <h6 class="mb-1">IoT Energy App</h6>
+                        <p class="text-secondary small mb-2">
+                            Designed and delivered <strong>50+ .NET Core REST APIs</strong> for an IoT energy platform, collaborating closely with the
+                            <strong>Flutter</strong> team to power Android/iOS clients. The backend runs on <strong>Azure</strong> (App Services and
+                            <strong>VMs</strong>) with <strong>Azure Storage</strong> and <strong>Cosmos DB</strong> for telemetry, events, and metadata.
+                            Devices are onboarded via <strong>Bluetooth-to-Wi-Fi</strong> pairing and send real time metrics through secured endpoints,
+                            enabling reliable monitoring, reporting, and over-the-air updates.
+                        </p>
+                        <div class="d-flex flex-wrap gap-1 small mb-2">
+                            <span class="pill">.NET 8</span>
+                            <span class="pill">REST APIs</span>
+                            <span class="pill">Azure App Services</span>
+                            <span class="pill">Azure VMs</span>
+                            <span class="pill">Cosmos DB</span>
+                            <span class="pill">Bluetooth/Wi-Fi</span>
+                            <span class="pill">Flutter</span>
                         </div>
                     </div>
                 </div>
-                <!-- Project 2 -->
                 <div class="col-md-6 col-lg-4">
-                    <div class="card project-card h-100">
-                        <img src="https://picsum.photos/seed/p2/600/400" class="card-img-top" alt="Project 2" />
-                        <div class="card-body d-flex flex-column">
-                            <h5 class="card-title">E‑commerce API</h5>
-                            <p class="card-text flex-grow-1">RESTful API with JWT auth, caching, and CI/CD pipelines.</p>
-                            <div class="d-flex gap-2 flex-wrap small mb-2">
-                                <span class="badge text-bg-light border">.NET</span>
-                                <span class="badge text-bg-light border">Azure</span>
-                                <span class="badge text-bg-light border">SQL</span>
-                            </div>
-                            <div class="d-flex gap-2">
-                                <a href="#" class="btn btn-primary btn-sm">Docs</a>
-                                <button class="btn btn-outline-secondary btn-sm" data-bs-toggle="modal" data-bs-target="#project2Modal">Details</button>
-                            </div>
+                    <div class="card p-3 h-100">
+                        <div class="text-secondary small mb-1"><i class="bi bi-camera-video me-1"></i>Comms</div>
+                        <h6 class="mb-1">Cross-Browser Calling Platform</h6>
+                        <p class="text-secondary small mb-2">
+                            I built a live, multi-stream video platform that uses <strong>WebRTC</strong> for low latency ingest and playback and <strong>FFmpeg</strong> for real time transcoding and recording. The media plane runs on <strong>Ant Media Server</strong> (SFU) on <strong>Linux</strong> behind Nginx, while orchestration is exposed via <strong>.NET Core</strong> REST APIs with a <strong>Worker Service</strong> that schedules FFmpeg jobs, thumbnails, and clean-ups. The system adds <strong>Azure Communication Services</strong> video calling and <strong>Microsoft Teams</strong> integration, supports JWT-secured rooms and adaptive bitrates with optional HLS fallback, and is deployed with health checks and CI/CD.
+                        </p>
+                        <div class="d-flex flex-wrap gap-1 small mb-2">
+                            <span class="pill">WebRTC</span>
+                            <span class="pill">FFmpeg</span>
+                            <span class="pill">Ant Media</span>
+                            <span class="pill">Azure Web Calling</span>
+                            <span class="pill">Microsoft Teams</span>
+                            <span class="pill">.Net Core 3.1</span>
+                            <span class="pill">Worker Service</span>
+                            <span class="pill">Linux</span>
                         </div>
+
                     </div>
                 </div>
-                <!-- Project 3 -->
                 <div class="col-md-6 col-lg-4">
-                    <div class="card project-card h-100">
-                        <img src="https://picsum.photos/seed/p3/600/400" class="card-img-top" alt="Project 3" />
-                        <div class="card-body d-flex flex-column">
-                            <h5 class="card-title">IoT Energy App</h5>
-                            <p class="card-text flex-grow-1">Device provisioning, real‑time telemetry, and alerts with Azure IoT.</p>
-                            <div class="d-flex gap-2 flex-wrap small mb-2">
-                                <span class="badge text-bg-light border">Azure IoT</span>
-                                <span class="badge text-bg-light border">.NET</span>
-                                <span class="badge text-bg-light border">Bootstrap</span>
-                            </div>
-                            <div class="d-flex gap-2">
-                                <a href="#" class="btn btn-primary btn-sm">Case Study</a>
-                                <button class="btn btn-outline-secondary btn-sm" data-bs-toggle="modal" data-bs-target="#project3Modal">Details</button>
-                            </div>
+                    <div class="card p-3 h-100">
+                        <div class="text-secondary small mb-1"><i class="bi bi-person-video2 me-1"></i>Vision AI</div>
+                        <h6 class="mb-1">Face Detection & People Counting Service</h6>
+                        <p class="text-secondary small mb-2">
+                            A backend service for real-time face detection and people counting built with <strong>.NET Core 3.1</strong> as a <strong>Worker Service</strong> with RESTful endpoints. Frames are captured and processed with <strong>DLibDotNet</strong> (HOG/CNN), then enriched by <strong>Google Vision API</strong> and <strong>Azure Face API</strong> for higher accuracy and metadata. The service runs on <strong>Linux</strong> under systemd with structured logging, rate limited batching, health probes, and compact JSON responses for dashboards and downstream consumers.
+                        </p>
+                        <div class="d-flex flex-wrap gap-1 small mb-2">
+                            <span class="pill">.NET Core 3.1</span>
+                            <span class="pill">Worker Service</span>
+                            <span class="pill">REST APIs</span>
+                            <span class="pill">DLibDotNet</span>
+                            <span class="pill">Google Vision API</span>
+                            <span class="pill">Azure Face Detection API</span>
+                            <span class="pill">Linux</span>
                         </div>
-                    </div>
-                </div>
-            </div>
-        </div>
 
-        <!-- Project Modals -->
-        <div class="modal fade" id="project1Modal" tabindex="-1" aria-hidden="true">
-            <div class="modal-dialog modal-lg modal-dialog-centered">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title">Analytics Dashboard</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                    </div>
-                    <div class="modal-body">
-                        <p>Built a modular dashboard with Bootstrap cards and lazy‑loaded charts. Implemented server‑side filtering and audit logs. Resulted in 40% faster insight delivery.</p>
-                        <ul>
-                            <li>Role‑based access (JWT)</li>
-                            <li>SSR pagination & filtering</li>
-                            <li>Performance budget < 100kb CSS/JS</li>
-                        </ul>
-                    </div>
-                    <div class="modal-footer">
-                        <a href="#" class="btn btn-primary">View Live</a>
-                        <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
                     </div>
                 </div>
-            </div>
-        </div>
+                <!-- Email Scraping & Extraction Service (ASP.NET MVC 4.5 + Windows Service) -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card p-3 h-100">
+                        <div class="text-secondary small mb-1">
+                            <i class="bi bi-envelope-open me-1"></i>Data / Automation
+                        </div>
+                        <h6 class="mb-1">Email Scraping & Extraction Service</h6>
+                        <p class="text-secondary small mb-2">
+                            Built an <strong>ASP.NET MVC</strong> application on <strong>.NET Framework 4.5</strong> with an accompanying
+                            <strong>Windows Service</strong> that securely connects to Gmail/Outlook and generic <strong>IMAP/POP3</strong> inboxes.
+                            The service performs scheduled polling, parses MIME bodies and attachments, de-duplicates threads, and extracts structured fields
+                            (contacts, dates, totals) for analytics and search. Authentication uses OAuth2 or app passwords where applicable; data is normalized
+                            into <strong>SQL Server</strong> with configurable retention, encryption at rest, and audit logs. A lightweight Web API layer
+                            (MVC/Web API) exposes endpoints and webhooks for downstream systems.
+                        </p>
+                        <div class="d-flex flex-wrap gap-1 small mb-2">
+                            <span class="pill">.NET Framework 4.5</span>
+                            <span class="pill">ASP.NET MVC</span>
+                            <span class="pill">Windows Service</span>
+                            <span class="pill">IMAP/POP3</span>
+                            <span class="pill">MailKit/MimeKit</span>
+                            <span class="pill">SQL Server</span>
+                            <span class="pill">Windows Server</span>
+                        </div>
 
-        <div class="modal fade" id="project2Modal" tabindex="-1" aria-hidden="true">
-            <div class="modal-dialog modal-lg modal-dialog-centered">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title">E‑commerce API</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                    </div>
-                    <div class="modal-body">
-                        <p>.NET 8 Web API with DDD structure, EF Core, Redis cache, and GitHub Actions for CI/CD. Observability with OpenTelemetry.</p>
-                        <ul>
-                            <li>JWT + refresh tokens</li>
-                            <li>Rate limiting & caching</li>
-                            <li>Blue/green deployments</li>
-                        </ul>
-                    </div>
-                    <div class="modal-footer">
-                        <a href="#" class="btn btn-primary">Read Docs</a>
-                        <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
                     </div>
                 </div>
-            </div>
-        </div>
 
-        <div class="modal fade" id="project3Modal" tabindex="-1" aria-hidden="true">
-            <div class="modal-dialog modal-lg modal-dialog-centered">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title">IoT Energy App</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                    </div>
-                    <div class="modal-body">
-                        <p>Managed device provisioning via DPS, real‑time telemetry via MQTT, and alerts via Azure Functions. Built responsive admin UI with Bootstrap and charts.</p>
-                        <ul>
-                            <li>Secure provisioning (X.509)</li>
-                            <li>Realtime dashboards</li>
-                            <li>Alerting & notifications</li>
-                        </ul>
-                    </div>
-                    <div class="modal-footer">
-                        <a href="#" class="btn btn-primary">Case Study</a>
-                        <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <!-- Online Document Form Builder & Filler (ASP.NET MVC 4.5) -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card p-3 h-100">
+                        <div class="text-secondary small mb-1">
+                            <i class="bi bi-file-earmark-text me-1"></i>Docs / Automation
+                        </div>
+                        <h6 class="mb-1">Online Document Form Builder & Filler</h6>
+                        <p class="text-secondary small mb-2">
+                            Built an <strong>ASP.NET MVC</strong> application on <strong>.NET Framework 4.5</strong> for online form fill up of Word/PDF documents.
+                            Users upload templates and visually design forms with drag-and-drop <strong>text boxes</strong>, <strong>text areas</strong>,
+                            <strong>radio buttons</strong>, and <strong>multi-checkboxes</strong> using <strong>jQuery</strong>, HTML, Bootstrap, and JavaScript.
+                            Rendering/export is handled via <strong>Aspose.Words</strong> / <strong>Aspose.PDF</strong>, with <strong>Ghostscript</strong> for PDF processing supporting
+                            field mapping, validation, data merge, and final download as PDF or Word.
+                        </p>
+                        <div class="d-flex flex-wrap gap-1 small mb-2">
+                            <span class="pill">.NET Framework 4.5</span>
+                            <span class="pill">ASP.NET MVC</span>
+                            <span class="pill">jQuery</span>
+                            <span class="pill">Bootstrap</span>
+                            <span class="pill">JavaScript</span>
+                            <span class="pill">Aspose.Words</span>
+                            <span class="pill">Aspose.PDF</span>
+                            <span class="pill">Ghostscript</span>
+                            <span class="pill">PDF/Word</span>
+                        </div>
+                       
                     </div>
                 </div>
+
             </div>
         </div>
     </section>
 
     <!-- EXPERIENCE -->
-    <section id="experience" class="bg-body">
+    <!--<section id="experience" class="section">
         <div class="container">
-            <h2 class="section-title">Experience</h2>
+            <h2 class="section-title h4">Experience</h2>
             <div class="timeline">
-                <div class="t-item mb-4">
-                    <h6 class="mb-1">Senior Software Engineer · Company A</h6>
-                    <small class="text-muted">2023 — Present · Toronto, ON</small>
-                    <p class="mb-0 mt-2">Led a cross‑functional squad to deliver payments features used by 50k+ users; improved build times by 60% via cache & parallelization.</p>
+                <div class="t-item mb-3">
+                    <h6 class="mb-1">Software Developer · Aimtron</h6>
+                    <small class="text-secondary">Oct 2024 — Sep 2025 · Ontario, Canada</small>
+                    <ul class="mt-2 text-secondary small mb-0">
+                        <li>.NET Core REST APIs for mobile/IoT: auth, device pairing, energy reporting</li>
+                        <li>Azure App Services deployment (99.9% uptime)</li>
+                        <li>Flutter integration; deployment docs & code reviews</li>
+                        <li>~50% boost in app adoption via Cordova/React/Flutter</li>
+                    </ul>
                 </div>
-                <div class="t-item mb-4">
-                    <h6 class="mb-1">Software Engineer · Company B</h6>
-                    <small class="text-muted">2021 — 2023 · Remote</small>
-                    <p class="mb-0 mt-2">Shipped an analytics module and introduced E2E tests reducing regressions by 30%.</p>
+                <div class="t-item mb-3">
+                    <h6 class="mb-1">Software Developer · Cogbee</h6>
+                    <small class="text-secondary">Jan 2020 — Jul 2023 · Remote</small>
+                    <ul class="mt-2 text-secondary small mb-0">
+                        <li>Led & mentored 10-member team; ~30% faster delivery</li>
+                        <li>50+ .NET REST APIs; migrated monolith to microservices (+35% perf)</li>
+                        <li>WebRTC & FFmpeg calling; ~90% less manual processing</li>
+                        <li>OAuth/JWT & AES; ~40% fewer vulnerabilities</li>
+                        <li>Azure DevOps CI/CD; ~15% cost reduction</li>
+                    </ul>
                 </div>
                 <div class="t-item">
-                    <h6 class="mb-1">Junior Developer · Company C</h6>
-                    <small class="text-muted">2019 — 2021 · Toronto, ON</small>
-                    <p class="mb-0 mt-2">Built internal tooling and refactored legacy code, increasing developer productivity.</p>
+                    <h6 class="mb-1">Junior Software Developer · Caypro</h6>
+                    <small class="text-secondary">Dec 2017 — Jan 2020 · Toronto, ON</small>
+                    <ul class="mt-2 text-secondary small mb-0">
+                        <li>RESTful SaaS, extensions, desktop apps (.NET MVC & WinForms)</li>
+                        <li>Doc/image processing (Aspose, iTextSharp, Syncfusion, DLibDotNet)</li>
+                        <li>OAuth/JWT auth; ~40% fewer login errors</li>
+                    </ul>
                 </div>
             </div>
         </div>
-    </section>
-
-    <!-- TESTIMONIALS -->
-    <section id="testimonials">
-        <div class="container">
-            <h2 class="section-title">Testimonials</h2>
-            <div id="carousel" class="carousel slide" data-bs-ride="carousel">
-                <div class="carousel-inner">
-                    <div class="carousel-item active">
-                        <div class="card border-0 shadow-sm">
-                            <div class="card-body p-4">
-                                <p class="fs-5 mb-1">“A reliable engineer with strong ownership. Ships quality.”</p>
-                                <small class="text-muted">— Jane Doe, Engineering Manager</small>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="carousel-item">
-                        <div class="card border-0 shadow-sm">
-                            <div class="card-body p-4">
-                                <p class="fs-5 mb-1">“Great communicator and problem‑solver. A joy to work with.”</p>
-                                <small class="text-muted">— John Smith, Product Lead</small>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <button class="carousel-control-prev" type="button" data-bs-target="#carousel" data-bs-slide="prev">
-                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                    <span class="visually-hidden">Previous</span>
-                </button>
-                <button class="carousel-control-next" type="button" data-bs-target="#carousel" data-bs-slide="next">
-                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                    <span class="visually-hidden">Next</span>
-                </button>
-            </div>
-        </div>
-    </section>
+    </section>-->
 
     <!-- CONTACT -->
-    <section id="contact" class="bg-body">
-        <div class="container">
-            <h2 class="section-title">Contact</h2>
-            <div class="row g-4">
-                <div class="col-lg-6">
-                    <form id="contactForm" novalidate>
-                        <div class="row g-3">
-                            <div class="col-md-6">
-                                <label class="form-label">Name</label>
-                                <input type="text" class="form-control" id="name" required>
-                                <div class="invalid-feedback">Please enter your name.</div>
-                            </div>
-                            <div class="col-md-6">
-                                <label class="form-label">Email</label>
-                                <input type="email" class="form-control" id="email" required>
-                                <div class="invalid-feedback">Please enter a valid email.</div>
-                            </div>
-                            <div class="col-12">
-                                <label class="form-label">Message</label>
-                                <textarea class="form-control" id="message" rows="4" required></textarea>
-                                <div class="invalid-feedback">Please write a message.</div>
-                            </div>
-                            <div class="col-12 d-grid">
-                                <button class="btn btn-primary" type="submit"><i class="bi bi-send me-1"></i>Send Message</button>
-                            </div>
-                        </div>
-                    </form>
-                </div>
-                <div class="col-lg-6">
-                    <div class="card h-100 shadow-sm">
-                        <div class="card-body">
-                            <h5 class="card-title">Let’s Connect</h5>
-                            <p>For opportunities, collaborations, or consulting—drop a line. I usually reply within 24 hours.</p>
-                            <ul class="list-unstyled">
-                                <li class="mb-2"><i class="bi bi-envelope text-primary"></i> you@example.com</li>
-                                <li class="mb-2"><i class="bi bi-geo-alt text-primary"></i> Toronto, Canada</li>
-                                <li class="mb-2"><i class="bi bi-link-45deg text-primary"></i> yourname.dev</li>
-                            </ul>
-                            <div class="d-flex gap-2">
-                                <a class="btn btn-outline-secondary btn-sm" href="#"><i class="bi bi-github"></i> GitHub</a>
-                                <a class="btn btn-outline-secondary btn-sm" href="#"><i class="bi bi-linkedin"></i> LinkedIn</a>
-                                <a class="btn btn-outline-secondary btn-sm" href="#"><i class="bi bi-twitter-x"></i> Twitter</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+    
 
     <!-- FOOTER -->
-    <footer class="py-4 border-top">
-        <div class="container d-flex flex-column flex-md-row align-items-center justify-content-between gap-2">
-            <small class="text-muted">© <span id="year"></span> Your Name. All rights reserved.</small>
-            <div class="d-flex gap-3">
-                <a class="link-secondary" href="#about">About</a>
-                <a class="link-secondary" href="#projects">Projects</a>
-                <a class="link-secondary" href="#contact">Contact</a>
-            </div>
+    <footer class="py-3 border-top">
+        <div class="container d-flex justify-content-between small">
+            <span>© <span id="year"></span> Rutul Trivedi</span>
+            <a class="link-secondary" href="#home">Top</a>
         </div>
     </footer>
 
-    <button id="backToTop" class="btn btn-primary rounded-circle p-3" aria-label="Back to top">
-        <i class="bi bi-arrow-up"></i>
-    </button>
-
-    <!-- Bootstrap 5 JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
     <script>
-    // ----- Year
-    document.getElementById('year').textContent = new Date().getFullYear();
-
-    // ----- Theme toggle with localStorage
-    const themeToggle = document.getElementById('themeToggle');
-    const root = document.documentElement;
-    const body = document.body;
-    const current = localStorage.getItem('theme');
-    if (current === 'dark') body.classList.add('dark');
-
-    function setIcon() {
-      themeToggle.innerHTML = body.classList.contains('dark') ? '<i class="bi bi-sun"></i>' : '<i class="bi bi-moon"></i>';
-    }
-    setIcon();
-
-    themeToggle.addEventListener('click', () => {
-      body.classList.toggle('dark');
-      localStorage.setItem('theme', body.classList.contains('dark') ? 'dark' : 'light');
-      setIcon();
-    });
-
-    // ----- Back to top button
-    const backToTop = document.getElementById('backToTop');
-    window.addEventListener('scroll', () => {
-      backToTop.style.display = window.scrollY > 600 ? 'inline-flex' : 'none';
-    });
-    backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-
-    // ----- Bootstrap form validation
-    (() => {
-      const form = document.getElementById('contactForm');
-      form.addEventListener('submit', e => {
-        if (!form.checkValidity()) {
-          e.preventDefault();
-          e.stopPropagation();
-        } else {
-          e.preventDefault();
-          // Demo only: show a toast-like alert
-          const alert = document.createElement('div');
-          alert.className = 'alert alert-success position-fixed top-0 start-50 translate-middle-x mt-3 shadow';
-          alert.innerHTML = '<i class="bi bi-check-circle me-1"></i> Thanks! Your message has been sent.';
-          document.body.appendChild(alert);
-          setTimeout(() => alert.remove(), 2500);
-          form.reset();
-          form.classList.remove('was-validated');
-          return;
-        }
-        form.classList.add('was-validated');
-      });
-    })();
-
-    // ----- Intersection Observer for reveal animations
-    const reveal = (entries, obs) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('show');
-          obs.unobserve(entry.target);
-        }
-      });
-    };
-    const observer = new IntersectionObserver(reveal, { threshold: 0.12 });
-    document.querySelectorAll('section .card, .project-card, .timeline .t-item').forEach(el => {
-      el.classList.add('opacity-0', 'translate-middle-y');
-      el.style.transition = 'all .6s ease';
-      el.style.transform = 'translateY(14px)';
-      el.style.opacity = '0';
-      observer.observe(el);
-    });
-    document.querySelectorAll('.show').forEach(el => {
-      el.style.transform = 'none';
-      el.style.opacity = '1';
-    });
-
-    // When revealing, remove the inline styles
-    const styleObserver = new MutationObserver(mutations => {
-      mutations.forEach(m => {
-        m.target.style.transform = 'none';
-        m.target.style.opacity = '1';
-      });
-    });
-    document.querySelectorAll('.opacity-0').forEach(el => styleObserver.observe(el, { attributes: true, attributeFilter: ['class'] }));
+  document.getElementById('year').textContent = new Date().getFullYear();
+  
     </script>
 </body>
 </html>
+
